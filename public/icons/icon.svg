@@ -1,0 +1,52 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E40AF;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="crossGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F1F5F9;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#bgGradient)" stroke="#1E40AF" stroke-width="8"/>
+  
+  <!-- Medical Cross -->
+  <g transform="translate(256, 256)">
+    <!-- Vertical bar -->
+    <rect x="-20" y="-80" width="40" height="160" rx="8" fill="url(#crossGradient)"/>
+    <!-- Horizontal bar -->
+    <rect x="-80" y="-20" width="160" height="40" rx="8" fill="url(#crossGradient)"/>
+  </g>
+  
+  <!-- Heart symbol -->
+  <g transform="translate(256, 320)">
+    <path d="M0,-10 C-15,-25 -40,-25 -40,-5 C-40,15 0,35 0,35 C0,35 40,15 40,-5 C40,-25 15,-25 0,-10 Z" 
+          fill="#EF4444" stroke="#DC2626" stroke-width="2"/>
+  </g>
+  
+  <!-- Stethoscope element -->
+  <g transform="translate(320, 180)">
+    <circle cx="0" cy="0" r="12" fill="#374151" stroke="#1F2937" stroke-width="2"/>
+    <path d="M-8,-8 Q-20,-20 -35,-15 Q-45,-10 -40,5 Q-35,15 -25,10 L-15,5" 
+          stroke="#374151" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Plus signs decoration -->
+  <g fill="#DBEAFE" opacity="0.6">
+    <g transform="translate(150, 150)">
+      <rect x="-2" y="-8" width="4" height="16" rx="1"/>
+      <rect x="-8" y="-2" width="16" height="4" rx="1"/>
+    </g>
+    <g transform="translate(380, 350)">
+      <rect x="-2" y="-8" width="4" height="16" rx="1"/>
+      <rect x="-8" y="-2" width="16" height="4" rx="1"/>
+    </g>
+    <g transform="translate(120, 380)">
+      <rect x="-2" y="-8" width="4" height="16" rx="1"/>
+      <rect x="-8" y="-2" width="16" height="4" rx="1"/>
+    </g>
+  </g>
+</svg>

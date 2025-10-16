@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SusAtende - Offline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #3B82F6 0%, #1E40AF 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .offline-container {
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+        
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            margin-top: 24px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.25rem; }
+            p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="icon pulse">🏥</div>
+        <h1>SusAtende</h1>
+        <h2>Você está offline</h2>
+        <p>Não foi possível conectar-se ao servidor. Verifique sua conexão com a internet e tente novamente.</p>
+        
+        <div class="buttons">
+            <button onclick="window.location.reload()">
+                🔄 Tentar Novamente
+            </button>
+            <button onclick="goHome()">
+                🏠 Ir para Início
+            </button>
+        </div>
+        
+        <div class="status" id="status">
+            Status da conexão: Offline
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = '/';
+        }
+        
+        // Verificar status da conexão
+        function updateConnectionStatus() {
+            const status = document.getElementById('status');
+            if (navigator.onLine) {
+                status.textContent = 'Status da conexão: Online - Recarregando...';
+                status.style.background = 'rgba(34, 197, 94, 0.3)';
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            } else {
+                status.textContent = 'Status da conexão: Offline';
+                status.style.background = 'rgba(239, 68, 68, 0.3)';
+            }
+        }
+        
+        // Escutar mudanças na conexão
+        window.addEventListener('online', updateConnectionStatus);
+        window.addEventListener('offline', updateConnectionStatus);
+        
+        // Verificar conexão a cada 5 segundos
+        setInterval(updateConnectionStatus, 5000);
+        
+        // Verificação inicial
+        updateConnectionStatus();
+        
+        // Tentar reconectar automaticamente
+        function attemptReconnect() {
+            fetch('/', { method: 'HEAD', cache: 'no-cache' })
+                .then(() => {
+                    window.location.reload();
+                })
+                .catch(() => {
+                    // Ainda offline, tentar novamente em 10 segundos
+                    setTimeout(attemptReconnect, 10000);
+                });
+        }
+        
+        // Iniciar tentativas de reconexão após 5 segundos
+        setTimeout(attemptReconnect, 5000);
+    </script>
+</body>
+</html>

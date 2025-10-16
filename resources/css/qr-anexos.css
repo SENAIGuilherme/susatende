@@ -1,0 +1,308 @@
+/* Estilos para Sistema QR Code e Anexos de Imagens */
+
+/* Modal QR Code */
+.qr-modal .modal-dialog {
+    max-width: 500px;
+}
+
+.qr-content {
+    text-align: center;
+    padding: 20px;
+}
+
+.qr-image {
+    max-width: 100%;
+    height: auto;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+}
+
+.qr-instructions {
+    background: #e3f2fd;
+    border: 1px solid #bbdefb;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.qr-instructions h6 {
+    color: #1976d2;
+    margin-bottom: 10px;
+}
+
+.qr-instructions ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.qr-instructions li {
+    margin-bottom: 5px;
+    color: #424242;
+}
+
+.qr-warning {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #856404;
+}
+
+.qr-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 6px;
+    padding: 15px;
+    color: #721c24;
+    text-align: center;
+}
+
+/* Loading Spinner */
+.qr-loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Botão QR Code */
+.btn-qr-code {
+    background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-qr-code:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    color: white;
+}
+
+.btn-qr-code:focus {
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    color: white;
+}
+
+/* Anexos Container */
+.anexos-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #e9ecef;
+}
+
+.anexos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.anexos-info {
+    background: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 0 6px 6px 0;
+}
+
+.anexos-info small {
+    color: #1565c0;
+    font-weight: 500;
+}
+
+/* Anexo Item */
+.anexo-item {
+    transition: all 0.3s ease;
+    border: 2px solid #e9ecef !important;
+    background: white;
+}
+
+.anexo-item:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-2px);
+}
+
+.anexo-item.mobile-upload {
+    border-color: #28a745 !important;
+    background-color: #d4edda !important;
+}
+
+.anexo-item .image-preview {
+    text-align: center;
+    padding: 10px;
+}
+
+.anexo-item .image-preview img {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.anexo-item .image-preview img:hover {
+    transform: scale(1.05);
+}
+
+/* Toast Notification */
+.toast {
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toast-header {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+}
+
+.toast-body {
+    background: white;
+    color: #333;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .anexos-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btn-qr-code {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    .qr-modal .modal-dialog {
+        margin: 10px;
+        max-width: calc(100% - 20px);
+    }
+    
+    .anexo-item .row {
+        margin: 0;
+    }
+    
+    .anexo-item .col-md-6,
+    .anexo-item .col-md-12 {
+        padding: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .anexos-section {
+        padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .qr-instructions {
+        padding: 10px;
+        margin: 10px 0;
+    }
+    
+    .qr-instructions ol {
+        padding-left: 15px;
+    }
+    
+    .anexo-item {
+        margin-bottom: 15px;
+    }
+}
+
+/* Animações */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.anexo-item.new-upload {
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+.btn-qr-code.active {
+    animation: pulse 2s infinite;
+}
+
+/* Estados de Loading */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.loading-overlay .spinner-border {
+    color: #667eea;
+}
+
+/* Badges */
+.badge.bg-success {
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(45deg, #007bff, #6610f2) !important;
+}
+
+/* Melhorias nos botões */
+.btn-outline-danger:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.3);
+}
+
+.btn-outline-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+/* Scroll suave */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus states melhorados */
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Transições suaves para todos os elementos interativos */
+.btn, .form-control, .anexo-item, .toast {
+    transition: all 0.3s ease;
+}
